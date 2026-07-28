@@ -28,17 +28,40 @@ Route::middleware(['auth', 'admin'])
 
         Route::get(
             '/requests/{request}/analyze',
-            [CertificateController::class, 'analyze']
-        )->name('requests.analyze');
+            [CertificateController::class, 'analyze'])
+            ->name('requests.analyze');
 
-        Route::get('/requests/{equivalencyRequest}', [EquivalencyRequestController::class, 'show'])
-        ->name('requests.show');
+        Route::get('/requests/{equivalencyRequest}',
+            [EquivalencyRequestController::class, 'show'])
+            ->name('requests.show');
 
-        Route::post('/requests/{request}/analyze',
-            [EquivalencyRequestController::class, 'analyze']
-        )
-        ->name('requests.analyze');
-});
+        Route::post(
+            '/requests/{request}/analyze',
+            [EquivalencyRequestController::class, 'analyze'])
+            ->name('requests.analyze');
+
+        Route::get('/requests/{request}/compare', [EquivalencyRequestController::class, 'compare'])
+            ->name('requests.compare');
+
+        Route::post(
+            '/requests/{request}/compare',
+            [EquivalencyRequestController::class, 'runComparison'])
+            ->name('requests.runCompare');
+
+        Route::post(
+            '/comparisons/{comparison}/accept',
+            [EquivalencyRequestController::class,'acceptComparison'])
+            ->name('comparisons.accept');
+
+        Route::post('/comparisons/{comparison}/reject',
+            [EquivalencyRequestController::class,'rejectComparison'])
+            ->name('comparisons.reject');
+
+        Route::get(
+            '/requests/{request}/comparison-results',
+            [EquivalencyRequestController::class, 'comparisonResults'])
+            ->name('requests.comparisonResults');
+    });
 
 
 

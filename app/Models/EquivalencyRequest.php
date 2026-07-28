@@ -32,23 +32,27 @@ class EquivalencyRequest extends Model
         return $this->belongsTo(User::class, 'editor_id');
     }
 
-
     public function targetCollege()
     {
         return $this->belongsTo(College::class, 'target_college_id');
     }
-
 
     public function targetMajor()
     {
         return $this->belongsTo(Major::class, 'target_major_id');
     }
 
-
-   public function extractedCourses()
+    public function extractedCourses()
     {
         return $this->hasMany(
             ExtractedCourse::class
+        );
+    }
+
+    public function comparisons()
+    {
+        return $this->hasMany(
+            CourseComparison::class
         );
     }
 
